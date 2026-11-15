@@ -1,0 +1,350 @@
+[
+  {
+    "query_chunk_id": "f29d7dc6af64ddd2",
+    "query_text": "Полезный текст внутри HTML документа, который должен остаться после очистки. Убираем весь мусор.",
+    "hits": [
+      {
+        "chunk_id": "f29d7dc6af64ddd2",
+        "score": 1.000000059166824,
+        "text": "Полезный текст внутри HTML документа, который должен остаться после очистки. Убираем весь мусор.",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\web_page_1.html",
+          "document_id": "2c8c9d1260e31b8f9002247747772df301172de3b8ef45c9d0fd8b985967e18f_0ffe7b6a",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "16355f0e7ec04d8a06f9ec228e9eafd98bf70b8668fcaf0992effa51678f9153",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.599850",
+          "embedding_norm": 1.0,
+          "chunk_id": "f29d7dc6af64ddd2",
+          "text_hash": "0ffe7b6aef398447c89b2049f77f86060381a208b8e058199cde0bf154baa7e0",
+          "lineage": {
+            "source_id": "2c8c9d1260e31b8f9002247747772df301172de3b8ef45c9d0fd8b985967e18f",
+            "source_hash": "2c8c9d1260e31b8f9002247747772df301172de3b8ef45c9d0fd8b985967e18f",
+            "origin_element_ids": [
+              "2c8c9d1260e31b8f9002247747772df301172de3b8ef45c9d0fd8b985967e18f_1"
+            ],
+            "element_range": [
+              1,
+              1
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "f29d7dc6af64ddd2"
+          },
+          "hierarchy": {
+            "section_path": [
+              "Заголовок статьи"
+            ],
+            "section_depth": 1,
+            "document_order": 1
+          }
+        }
+      },
+      {
+        "chunk_id": "c49f12514bcdd8ef",
+        "score": 0.8884386854701003,
+        "text": "Совершенно другой текст. Он рассказывает о том, как важно правильно готовить данные для нейросетей. Мусор на входе — мусор на выходе.",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\random_article.txt",
+          "document_id": "e830933b41472652d77e0da6fd211739349067f7e513201eb9b3b39d138b62b1_e830933b",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "9e2683f5f0f91c0b0adbc7ffd29dd0eaab5ab06f5523c7ddf59f283b2a16c228",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.599667",
+          "embedding_norm": 1.0,
+          "chunk_id": "c49f12514bcdd8ef",
+          "text_hash": "e830933b41472652d77e0da6fd211739349067f7e513201eb9b3b39d138b62b1",
+          "lineage": {
+            "source_id": "e830933b41472652d77e0da6fd211739349067f7e513201eb9b3b39d138b62b1",
+            "source_hash": "e830933b41472652d77e0da6fd211739349067f7e513201eb9b3b39d138b62b1",
+            "origin_element_ids": [
+              "e830933b41472652d77e0da6fd211739349067f7e513201eb9b3b39d138b62b1_0"
+            ],
+            "element_range": [
+              0,
+              0
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "c49f12514bcdd8ef"
+          },
+          "hierarchy": {
+            "section_path": [],
+            "section_depth": 0,
+            "document_order": 0
+          }
+        }
+      },
+      {
+        "chunk_id": "750995ca0f37d792",
+        "score": 0.8768538695378573,
+        "text": "Второй HTML документ для проверки парсера.",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\web_page_2.html",
+          "document_id": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71_6d4e7cfe",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "7ec4df752f7d72d901e23539ab75bc1846723bb1b952f8107f0aab94e81d6e09",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.600009",
+          "embedding_norm": 1.0,
+          "chunk_id": "750995ca0f37d792",
+          "text_hash": "6d4e7cfe872c85caee536cca053a89378056059ed733bf16cea310e4e50142c6",
+          "lineage": {
+            "source_id": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71",
+            "source_hash": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71",
+            "origin_element_ids": [
+              "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71_1"
+            ],
+            "element_range": [
+              1,
+              1
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "750995ca0f37d792"
+          },
+          "hierarchy": {
+            "section_path": [
+              "Другая статья"
+            ],
+            "section_depth": 1,
+            "document_order": 1
+          }
+        }
+      }
+    ],
+    "is_self_match": true
+  },
+  {
+    "query_chunk_id": "a4167440797e249a",
+    "query_text": "Это тестовый файл для проверки нашего RAG пайплайна. Он содержит достаточно символов, чтобы пройти фильтрацию минимальной длины. Здесь описаны основные бизнес-процессы предприятия.",
+    "hits": [
+      {
+        "chunk_id": "a4167440797e249a",
+        "score": 1.0000000025110232,
+        "text": "Это тестовый файл для проверки нашего RAG пайплайна. Он содержит достаточно символов, чтобы пройти фильтрацию минимальной длины. Здесь описаны основные бизнес-процессы предприятия.",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\article_1_near_duplicate.txt",
+          "document_id": "bd765b05b90ea3bf1a08f068e3fc55151007101963bda41cfd12c359e119ee02_bd765b05",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "787eff5a679c84c6d6f183f25ab3c94d29c9d4149004f49d808456e9083e2afb",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.599215",
+          "embedding_norm": 1.0,
+          "chunk_id": "a4167440797e249a",
+          "text_hash": "bd765b05b90ea3bf1a08f068e3fc55151007101963bda41cfd12c359e119ee02",
+          "lineage": {
+            "source_id": "bd765b05b90ea3bf1a08f068e3fc55151007101963bda41cfd12c359e119ee02",
+            "source_hash": "bd765b05b90ea3bf1a08f068e3fc55151007101963bda41cfd12c359e119ee02",
+            "origin_element_ids": [
+              "bd765b05b90ea3bf1a08f068e3fc55151007101963bda41cfd12c359e119ee02_0"
+            ],
+            "element_range": [
+              0,
+              0
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "a4167440797e249a"
+          },
+          "hierarchy": {
+            "section_path": [],
+            "section_depth": 0,
+            "document_order": 0
+          }
+        }
+      },
+      {
+        "chunk_id": "b83e4f7262980977",
+        "score": 0.9922429634641868,
+        "text": "Это тестовый документ для проверки нашего RAG пайплайна. Он содержит достаточно символов, чтобы пройти фильтрацию минимальной длины. Здесь описаны основные бизнес-процессы компании.",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\article_1.txt",
+          "document_id": "83d4d72d5e255bb2124ef02e4151b3b99d63fa0137f8748f67b894b2f20fa20d_83d4d72d",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "298f7d9f504f42be957d56cdad7432481804795dc40f2f60d02b03787abede92",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.592274",
+          "embedding_norm": 1.0,
+          "chunk_id": "b83e4f7262980977",
+          "text_hash": "83d4d72d5e255bb2124ef02e4151b3b99d63fa0137f8748f67b894b2f20fa20d",
+          "lineage": {
+            "source_id": "83d4d72d5e255bb2124ef02e4151b3b99d63fa0137f8748f67b894b2f20fa20d",
+            "source_hash": "83d4d72d5e255bb2124ef02e4151b3b99d63fa0137f8748f67b894b2f20fa20d",
+            "origin_element_ids": [
+              "83d4d72d5e255bb2124ef02e4151b3b99d63fa0137f8748f67b894b2f20fa20d_0"
+            ],
+            "element_range": [
+              0,
+              0
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "b83e4f7262980977"
+          },
+          "hierarchy": {
+            "section_path": [],
+            "section_depth": 0,
+            "document_order": 0
+          }
+        }
+      },
+      {
+        "chunk_id": "750995ca0f37d792",
+        "score": 0.8418831740270478,
+        "text": "Второй HTML документ для проверки парсера.",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\web_page_2.html",
+          "document_id": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71_6d4e7cfe",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "7ec4df752f7d72d901e23539ab75bc1846723bb1b952f8107f0aab94e81d6e09",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.600009",
+          "embedding_norm": 1.0,
+          "chunk_id": "750995ca0f37d792",
+          "text_hash": "6d4e7cfe872c85caee536cca053a89378056059ed733bf16cea310e4e50142c6",
+          "lineage": {
+            "source_id": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71",
+            "source_hash": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71",
+            "origin_element_ids": [
+              "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71_1"
+            ],
+            "element_range": [
+              1,
+              1
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "750995ca0f37d792"
+          },
+          "hierarchy": {
+            "section_path": [
+              "Другая статья"
+            ],
+            "section_depth": 1,
+            "document_order": 1
+          }
+        }
+      }
+    ],
+    "is_self_match": true
+  },
+  {
+    "query_chunk_id": "1a6d34dd93e5c321",
+    "query_text": "Заголовок статьи",
+    "hits": [
+      {
+        "chunk_id": "1a6d34dd93e5c321",
+        "score": 1.0000000257763877,
+        "text": "Заголовок статьи",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\web_page_1.html",
+          "document_id": "2c8c9d1260e31b8f9002247747772df301172de3b8ef45c9d0fd8b985967e18f_4a16b8fb",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "312a0e144e32104f9cc83d15f3c965dab6968d1edc39bac5a2edbfc8eea7c84e",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.599745",
+          "embedding_norm": 1.0,
+          "chunk_id": "1a6d34dd93e5c321",
+          "text_hash": "4a16b8fb6a97423cd580bc0f8160e2f13e29a14f46b4cbcc1b5d1924f36997f1",
+          "lineage": {
+            "source_id": "2c8c9d1260e31b8f9002247747772df301172de3b8ef45c9d0fd8b985967e18f",
+            "source_hash": "2c8c9d1260e31b8f9002247747772df301172de3b8ef45c9d0fd8b985967e18f",
+            "origin_element_ids": [
+              "2c8c9d1260e31b8f9002247747772df301172de3b8ef45c9d0fd8b985967e18f_0"
+            ],
+            "element_range": [
+              0,
+              0
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "1a6d34dd93e5c321"
+          },
+          "hierarchy": {
+            "section_path": [
+              "Заголовок статьи"
+            ],
+            "section_depth": 1,
+            "document_order": 0
+          }
+        }
+      },
+      {
+        "chunk_id": "8564b77907cc3330",
+        "score": 0.9104961449441051,
+        "text": "Другая статья",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\web_page_2.html",
+          "document_id": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71_d64645aa",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "c79a44c70bed36272bddc626bf8fdc1f7627a12e7697c0a8205c2240fdc7576f",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.599925",
+          "embedding_norm": 1.0,
+          "chunk_id": "8564b77907cc3330",
+          "text_hash": "d64645aaed253642beb3b0cbdb84d33db66a8647ebe2b2757c61e4410cc80f61",
+          "lineage": {
+            "source_id": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71",
+            "source_hash": "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71",
+            "origin_element_ids": [
+              "6810eb3675a3dfdd4b9b1b8f082aecc3d0aeb438fce508f9d1269de3a2236e71_0"
+            ],
+            "element_range": [
+              0,
+              0
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "8564b77907cc3330"
+          },
+          "hierarchy": {
+            "section_path": [
+              "Другая статья"
+            ],
+            "section_depth": 1,
+            "document_order": 0
+          }
+        }
+      },
+      {
+        "chunk_id": "962c2927e575cb4a",
+        "score": 0.86593601752069,
+        "text": "Это markdown документ.",
+        "metadata": {
+          "source": "C:\\Users\\Emper\\OneDrive\\Рабочий стол\\Учеба\\RAG\\Подготовка данных RAG\\rag-data-pipeline\\data\\raw\\notes.md",
+          "document_id": "bdad2eff9a8853dd9d664f1a5bcce78cca3eb5b667e270aa4ecf2a2348e16148_54c851c4",
+          "model": "intfloat/multilingual-e5-small",
+          "dimensions": 384,
+          "embedding_hash": "d4ee0465160b05fb5ee4e196b9eb4d962b452e46b2ab4db13d9f652bab930d6f",
+          "pipeline_run_id": "916aca314b8f4c60be1f41cc7310c396",
+          "created_at": "2026-11-08T15:43:16.599469",
+          "embedding_norm": 1.0,
+          "chunk_id": "962c2927e575cb4a",
+          "text_hash": "54c851c4c7212e689f1cdda184b937ea2eb522de44c6b6754d7e2cd15b221474",
+          "lineage": {
+            "source_id": "bdad2eff9a8853dd9d664f1a5bcce78cca3eb5b667e270aa4ecf2a2348e16148",
+            "source_hash": "bdad2eff9a8853dd9d664f1a5bcce78cca3eb5b667e270aa4ecf2a2348e16148",
+            "origin_element_ids": [
+              "bdad2eff9a8853dd9d664f1a5bcce78cca3eb5b667e270aa4ecf2a2348e16148_1"
+            ],
+            "element_range": [
+              1,
+              1
+            ],
+            "pipeline_stage": "prepared_document",
+            "chunk_id": "962c2927e575cb4a"
+          },
+          "hierarchy": {
+            "section_path": [
+              "Заголовок"
+            ],
+            "section_depth": 1,
+            "document_order": 1
+          }
+        }
+      }
+    ],
+    "is_self_match": true
+  }
+]

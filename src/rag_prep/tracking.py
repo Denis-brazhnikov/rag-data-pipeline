@@ -56,7 +56,6 @@ class MLflowTracker:
             return
             
         with mlflow.start_run(run_name=self.config.run.name):
-            # Добавлены новые параметры из конфига (размерность, лимиты)
             mlflow.log_params({
                 "embedding_model": self.config.embedding.model,
                 "dimensions": self.config.embedding.dimensions,
@@ -72,3 +71,25 @@ class MLflowTracker:
                 
             mlflow.log_artifact(manifest_path)
             print("📊 Метрики эмбеддингов отправлены в MLflow!")
+
+    def log_vector_store_run(self, counts: dict, manifest_path: str):
+        """Логирование для пайплайна векторной базы данных (НОВЫЙ МЕТОД)"""
+        if not self.config.logging.mlflow_enabled:
+            return
+            
+        with mlflow.start_run(run_name=self.config.run.name):
+            mlflow.log_params({
+                "vector_store_provider": self.config.vector_store.provider,
+                "collection_name": self.config.vector_store.collection_name,
+                "vector_size": self.config.vector_store.vector_size,
+                "distance_metric": self.config.vector_store.distance,
+                "batch_size": self.config.vector_store.batch_size
+            })
+            
+            # Логируем только числовые метрики
+            for key, value in counts.items():
+                if isinstance(value, (int, float)):
+                    mlflow.log_metric(key, value)
+                
+            mlflow.log_artifact(manifest_path)
+            print("📊 Метрики векторной базы отправлены в MLflow!")

@@ -1,0 +1,27 @@
+run:
+  name: "rag_vector_store"
+  seed: 42
+
+vector_store:
+  provider: "qdrant"
+  mode: "local" # Используем встроенный режим для локальной разработки
+  local_storage_path: "data/qdrant_storage"
+  collection_name: "rag_chunks"
+  vector_size: 384 # Размерность нашей модели multilingual-e5-small
+  distance: "Cosine"
+  recreate_collection: true # Пересоздавать коллекцию при каждом запуске
+  batch_size: 128
+
+paths:
+  input_jsonl: "data/embeddings/embeddings.jsonl"
+  output_dir: "data/vector_store"
+
+search:
+  limit: 3 # Сколько результатов возвращать при тестовом поиске
+  search_samples: 3 # Сколько случайных чанков взять для тестового поиска
+
+logging:
+  level: "INFO"
+  mlflow_enabled: true
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+  mlflow_experiment: "rag-vector-store"

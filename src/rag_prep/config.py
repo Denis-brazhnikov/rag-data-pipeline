@@ -66,7 +66,7 @@ def load_config(config_path: str = "config/default.yaml") -> PipelineConfig:
         config_data = yaml.safe_load(f)
     return PipelineConfig(**config_data)
 
-# --- НОВЫЕ КОНФИГУРАЦИИ ДЛЯ CHUNKING ---
+# --- КОНФИГУРАЦИИ ДЛЯ CHUNKING ---
 
 class ChunkingRunConfig(BaseModel):
     name: str = "rag_chunking"
@@ -103,15 +103,15 @@ def load_chunking_config(config_path: str = "config/chunking.yaml") -> ChunkingP
         config_data = yaml.safe_load(f)
     return ChunkingPipelineConfig(**config_data)
 
-# --- НОВЫЕ КОНФИГУРАЦИИ ДЛЯ EMBEDDINGS ---
+# --- КОНФИГУРАЦИИ ДЛЯ EMBEDDINGS ---
 
 class EmbeddingSettingsConfig(BaseModel):
     provider: str = "sentence-transformers"
     model: str = "intfloat/multilingual-e5-small"
-    dimensions: int = 384 # Размерность для multilingual-e5-small
+    dimensions: int = 384
     batch_size: int = 64
-    max_input_tokens: int = 512 # Лимит модели e5-small
-    max_batch_tokens: int = 8192 # Для динамического батчинга
+    max_input_tokens: int = 512
+    max_batch_tokens: int = 8192
     l2_normalize: bool = True
     retry_attempts: int = 3
     retry_delay: int = 2
@@ -130,3 +130,35 @@ def load_embeddings_config(config_path: str = "config/embeddings.yaml") -> Embed
     with open(config_path, "r", encoding="utf-8") as f:
         config_data = yaml.safe_load(f)
     return EmbeddingsPipelineConfig(**config_data)
+
+# --- КОНФИГУРАЦИИ ДЛЯ VECTOR STORE ---
+
+class VectorStoreSettingsConfig(BaseModel):
+    provider: str = "qdrant"
+    mode: str = "local"
+    local_storage_path: str = "data/qdrant_storage"
+    collection_name: str = "rag_chunks"
+    vector_size: int = 384
+    distance: str = "Cosine"
+    recreate_collection: bool = True
+    batch_size: int = 128
+
+class VectorStoreSearchConfig(BaseModel):
+    limit: int = 3
+    search_samples: int = 3
+
+class VectorStorePathConfig(BaseModel):
+    input_jsonl: str
+    output_dir: str
+
+class VectorStorePipelineConfig(BaseModel):
+    run: ChunkingRunConfig
+    vector_store: VectorStoreSettingsConfig
+    paths: VectorStorePathConfig
+    search: VectorStoreSearchConfig
+    logging: ChunkingLoggingConfig
+
+def load_vector_store_config(config_path: str = "config/vector_store.yaml") -> VectorStorePipelineConfig:
+    with open(config_path, "r", encoding="utf-8") as f:
+        config_data = yaml.safe_load(f)
+    return VectorStorePipelineConfig(**config_data)

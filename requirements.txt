@@ -16,3 +16,4 @@ pytest
 sentence-transformers
 numpy
 tenacity
+qdrant-client

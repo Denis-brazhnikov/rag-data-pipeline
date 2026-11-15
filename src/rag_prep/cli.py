@@ -1,9 +1,28 @@
 import typer
-from src.rag_prep.config import load_config, load_chunking_config, load_embeddings_config
-from src.rag_prep.pipeline import RagPreparationPipeline, RagChunkingPipeline, RagEmbeddingPipeline
-from src.rag_prep.flow import rag_data_preparation_flow, chunking_flow, embedding_flow
+from src.rag_prep.config import (
+    load_config, 
+    load_chunking_config, 
+    load_embeddings_config, 
+    load_vector_store_config
+)
+from src.rag_prep.pipeline import (
+    RagPreparationPipeline, 
+    RagChunkingPipeline, 
+    RagEmbeddingPipeline,
+    RagVectorStorePipeline
+)
+from src.rag_prep.flow import (
+    rag_data_preparation_flow, 
+    chunking_flow, 
+    embedding_flow,
+    vector_store_flow
+)
+from src.rag_prep.embedding_stages.monitoring import setup_logging
 
-app = typer.Typer(help="CLI для RAG Data Preparation, Chunking и Embeddings")
+# Настраиваем логирование один раз при запуске CLI
+setup_logging()
+
+app = typer.Typer(help="CLI для RAG Data Preparation, Chunking, Embeddings и Vector Store")
 
 @app.callback()
 def main():
@@ -58,6 +77,23 @@ def embed_command(
     else:
         typer.echo("🌊 Запуск пайплайна эмбеддингов через Prefect Flow...")
         embedding_flow(config_path)
+
+
+@app.command("vector-store")
+def vector_store_command(
+    config_path: str = typer.Option("config/vector_store.yaml", help="Путь к YAML конфигу векторного хранилища"),
+    no_prefect: bool = typer.Option(False, help="Запустить напрямую без Prefect")
+):
+    """Запускает пайплайн индексации и поиска в Qdrant (Loading -> Indexing -> Validation -> Search)."""
+    
+    if no_prefect:
+        typer.echo("🗄️ Прямой запуск пайплайна Vector Store (без Prefect)...")
+        config = load_vector_store_config(config_path)
+        pipeline = RagVectorStorePipeline(config)
+        pipeline.run()
+    else:
+        typer.echo("🌊 Запуск пайплайна Vector Store через Prefect Flow...")
+        vector_store_flow(config_path)
 
 
 if __name__ == "__main__":

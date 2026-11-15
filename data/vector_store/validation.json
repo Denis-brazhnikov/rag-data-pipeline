@@ -1,0 +1,13 @@
+{
+  "embeddings_count": 12,
+  "collection_points_count": 12,
+  "count_mismatch": 0,
+  "missing_vector_count": 0,
+  "collection_vector_size_mismatch_count": 0,
+  "point_vector_size_mismatch_count": 0,
+  "distance_mismatch_count": 0,
+  "missing_payload_count": 0,
+  "missing_text_count": 0,
+  "missing_metadata_count": 0,
+  "has_errors": false
+}

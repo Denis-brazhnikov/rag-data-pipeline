@@ -1,0 +1,43 @@
+{
+  "run_id": "78553014176f4f6aade02970361ba532",
+  "created_at": "2026-11-15T10:06:32.666127",
+  "vector_store": "qdrant",
+  "collection_name": "rag_chunks",
+  "embeddings_count": 12,
+  "collection_points_count": 12,
+  "has_errors": false,
+  "config": {
+    "run": {
+      "name": "rag_vector_store",
+      "seed": 42
+    },
+    "vector_store": {
+      "provider": "qdrant",
+      "mode": "local",
+      "local_storage_path": "data/qdrant_storage",
+      "collection_name": "rag_chunks",
+      "vector_size": 384,
+      "distance": "Cosine",
+      "recreate_collection": true,
+      "batch_size": 128
+    },
+    "paths": {
+      "input_jsonl": "data/embeddings/embeddings.jsonl",
+      "output_dir": "data/vector_store"
+    },
+    "search": {
+      "limit": 3,
+      "search_samples": 3
+    },
+    "logging": {
+      "level": "INFO",
+      "mlflow_enabled": true,
+      "mlflow_tracking_uri": "sqlite:///mlflow.db",
+      "mlflow_experiment": "rag-vector-store"
+    }
+  },
+  "outputs": {
+    "validation": "data\\vector_store\\validation.json",
+    "search_results": "data\\vector_store\\search_results.json"
+  }
+}

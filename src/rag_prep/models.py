@@ -3,6 +3,10 @@ from typing import List, Dict, Any, Optional
 from pathlib import Path
 from datetime import datetime
 
+# ==========================================
+# --- МОДЕЛИ ДЛЯ ЭТАПА 1: ПОДГОТОВКА ---
+# ==========================================
+
 class SourceFile(BaseModel):
     path: Path
     source: str
@@ -40,7 +44,9 @@ class PreparedDocument(BaseModel):
     text: str
     metadata: DocumentMetadata
 
-# --- МОДЕЛИ ДЛЯ CHUNKING PIPELINE ---
+# ==========================================
+# --- МОДЕЛИ ДЛЯ ЭТАПА 2: ЧАНКИНГ ---
+# ==========================================
 
 class SemanticBlock(BaseModel):
     id: str
@@ -76,10 +82,11 @@ class PreparedChunk(BaseModel):
     text: str
     metadata: ChunkMetadata
 
-# --- МОДЕЛИ ДЛЯ EMBEDDINGS PIPELINE ---
+# ==========================================
+# --- МОДЕЛИ ДЛЯ ЭТАПА 3: ЭМБЕДДИНГИ ---
+# ==========================================
 
 class EmbeddingMetadata(BaseModel):
-    # Обязательные поля из конспекта (Слайд 36)
     source: str
     document_id: str
     model: str
@@ -89,7 +96,6 @@ class EmbeddingMetadata(BaseModel):
     created_at: datetime
     embedding_norm: Optional[float] = None
     
-    # Поля для сохранения контекста чанка (Lineage)
     chunk_id: Optional[str] = None
     text_hash: Optional[str] = None
     lineage: Dict[str, Any] = Field(default_factory=dict)
@@ -99,3 +105,35 @@ class EmbeddedChunk(BaseModel):
     text: str
     embedding: List[float]
     metadata: EmbeddingMetadata
+
+# ==========================================
+# --- МОДЕЛИ ДЛЯ ЭТАПА 4: VECTOR STORE ---
+# ==========================================
+
+class VectorStoreValidationResult(BaseModel):
+    """Результаты проверки корректности индекса (Слайд 25)"""
+    embeddings_count: int
+    collection_points_count: int
+    count_mismatch: int
+    missing_vector_count: int
+    collection_vector_size_mismatch_count: int
+    point_vector_size_mismatch_count: int
+    distance_mismatch_count: int
+    missing_payload_count: int
+    missing_text_count: int
+    missing_metadata_count: int
+    has_errors: bool
+
+class VectorSearchHit(BaseModel):
+    """Модель одного найденного результата при поиске (Слайд 27)"""
+    chunk_id: str
+    score: float
+    text: str
+    metadata: Dict[str, Any]
+
+class VectorSearchResult(BaseModel):
+    """Модель результата тестового поиска (Слайд 27)"""
+    query_chunk_id: str
+    query_text: str
+    hits: List[VectorSearchHit]
+    is_self_match: bool  # True, если первым вернулся тот же чанк, который искали
